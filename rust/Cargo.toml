@@ -1,0 +1,29 @@
+[package]
+name = "ghosthunter"
+version = "1.0.0"
+edition = "2024"
+description = "Search your own Ghost blog from the terminal and get the link"
+license = "MIT"
+
+[[bin]]
+name = "ghosthunter"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+crossterm = "0.28"
+hex = "0.4"
+hmac = "0.12"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = "2"
+url = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
