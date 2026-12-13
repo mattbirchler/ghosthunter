@@ -1,5 +1,5 @@
-node_modules/
-dist/
+# Rust build output
+target/
 *.log
 
 # Planning docs stay local
@@ -14,6 +14,3 @@ config.json
 
 .DS_Store
 build/
-
-# Rust port build output
-rust/target/

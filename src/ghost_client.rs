@@ -285,7 +285,7 @@ mod tests {
     }
 
     fn fixture() -> String {
-        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../test/fixtures/posts-page-1.json")).unwrap()
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/posts-page-1.json")).unwrap()
     }
 
     fn opts(page: u32) -> FetchPageOptions {

@@ -3,8 +3,8 @@
 #
 #   ./Scripts/release.sh <version>        e.g. ./Scripts/release.sh 1.1.0
 #
-# GhostHunter is a Rust binary (the crate lives in rust/). This produces one
-# universal binary for Apple silicon and Intel, the same way chapterize does.
+# GhostHunter is a Rust binary. This produces one universal binary for Apple
+# silicon and Intel, the same way chapterize does.
 #
 # Requirements:
 #   - rustup with both macOS targets (the script adds them if missing).
@@ -34,27 +34,27 @@ if [[ -f "$ENV_FILE" ]]; then
   set +a
 fi
 
-CRATE_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' rust/Cargo.toml | head -1)
+CRATE_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 if [[ "$CRATE_VERSION" != "$VERSION" ]]; then
-  echo "rust/Cargo.toml says $CRATE_VERSION but you asked for $VERSION. Bump it first." >&2
+  echo "Cargo.toml says $CRATE_VERSION but you asked for $VERSION. Bump it first." >&2
   exit 1
 fi
 
 echo "Running tests..."
-(cd rust && cargo test --quiet)
+cargo test --quiet
 
 echo "Building ghosthunter ${VERSION} (release, universal)..."
 rustup target add aarch64-apple-darwin x86_64-apple-darwin >/dev/null
 for target in aarch64-apple-darwin x86_64-apple-darwin; do
-  (cd rust && cargo build --release --locked --target "$target")
+  cargo build --release --locked --target "$target"
 done
 
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 BIN="$STAGE/ghosthunter"
 lipo -create -output "$BIN" \
-  rust/target/aarch64-apple-darwin/release/ghosthunter \
-  rust/target/x86_64-apple-darwin/release/ghosthunter
+  target/aarch64-apple-darwin/release/ghosthunter \
+  target/x86_64-apple-darwin/release/ghosthunter
 lipo -info "$BIN"
 
 BUILT_VERSION=$("$BIN" --version)

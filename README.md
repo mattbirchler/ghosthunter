@@ -160,10 +160,9 @@ To start over, delete `~/.config/ghosthunter/` and run `ghosthunter init` again.
 
 ## Development
 
-GhostHunter is written in Rust. The crate lives in `rust/`.
+GhostHunter is written in Rust.
 
 ```sh
-cd rust
 cargo test
 cargo run --release -- vision pro   # build and run a search
 ```
@@ -171,17 +170,7 @@ cargo run --release -- vision pro   # build and run a search
 `cargo run --release --example keystroke_bench` times the search that runs on
 every keystroke in the browser, against your real index.
 
-The original TypeScript version is still in `src/` for comparison. Its tests run
-with `npm test` on Node 26.
-
-The TypeScript live smoke test that hits a real site is skipped by default:
-
-```sh
-GHOSTHUNTER_LIVE_TEST=1 \
-GHOSTHUNTER_SITE_URL=https://yourblog.com \
-GHOSTHUNTER_ADMIN_KEY=id:secret \
-npm test
-```
+`./Scripts/release.sh <version>` builds, signs, and notarizes a release.
 
 ## License
 
