@@ -49,9 +49,8 @@ After the first sync, results are instant and work with no network at all.
 brew install mattbirchler/tap/ghosthunter
 ```
 
-Requires macOS and Node 26 or newer, which Homebrew installs for you. There are
-no other dependencies: the search index uses Node's built-in SQLite, so nothing
-compiles at install time.
+Requires macOS. It's a single native binary for Apple silicon and Intel Macs,
+with no other dependencies: SQLite is built in, so there's nothing else to install.
 
 ## Setup
 
@@ -161,13 +160,21 @@ To start over, delete `~/.config/ghosthunter/` and run `ghosthunter init` again.
 
 ## Development
 
+GhostHunter is written in Rust. The crate lives in `rust/`.
+
 ```sh
-npm test
+cd rust
+cargo test
+cargo run --release -- vision pro   # build and run a search
 ```
 
-Tests run on Node's built-in runner against TypeScript directly. No build step.
+`cargo run --release --example keystroke_bench` times the search that runs on
+every keystroke in the browser, against your real index.
 
-The live smoke test that hits a real site is skipped by default:
+The original TypeScript version is still in `src/` for comparison. Its tests run
+with `npm test` on Node 26.
+
+The TypeScript live smoke test that hits a real site is skipped by default:
 
 ```sh
 GHOSTHUNTER_LIVE_TEST=1 \
