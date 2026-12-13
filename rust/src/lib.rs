@@ -1,6 +1,9 @@
 pub mod config;
 pub mod error;
 pub mod ghost_client;
+pub mod layout;
+pub mod picker;
+pub mod platform;
 pub mod query;
 pub mod search;
 pub mod store;
